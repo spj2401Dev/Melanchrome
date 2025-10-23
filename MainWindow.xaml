@@ -1,0 +1,383 @@
+﻿<Window x:Class="Melanchrome.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Melanchrome"
+        mc:Ignorable="d"
+        Title="Melanchrome - Immich Wallpaper Slideshow" 
+        Height="580" Width="650"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+    
+    <Window.Resources>
+        <!-- Text Styles -->
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+        
+        <Style x:Key="HelpTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="#888888"/>
+            <Setter Property="Margin" Value="0,3,0,0"/>
+        </Style>
+
+        <!-- TextBox Style -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="#999999"/>
+                </Trigger>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#68d44a"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- PasswordBox Style -->
+        <Style x:Key="ModernPasswordBox" TargetType="PasswordBox">
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="#999999"/>
+                </Trigger>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#68d44a"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- ComboBox Style -->
+        <Style x:Key="ModernComboBox" TargetType="ComboBox">
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <!-- Button Base Style -->
+        <Style x:Key="BaseButton" TargetType="Button">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="3"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Gray Button -->
+        <Style x:Key="GrayButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+            <Setter Property="Background" Value="#E0E0E0"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#D0D0D0"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#F0F0F0"/>
+                    <Setter Property="Foreground" Value="#AAAAAA"/>
+                    <Setter Property="Cursor" Value="Arrow"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Green Button -->
+        <Style x:Key="GreenButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+            <Setter Property="Background" Value="#68d44a"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#5bc43a"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#b8e8a3"/>
+                    <Setter Property="Cursor" Value="Arrow"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- CheckBox Style -->
+        <Style x:Key="ModernCheckBox" TargetType="CheckBox">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20" MaxWidth="610">
+                
+                <!-- Header -->
+                <TextBlock Text="Melanchrome" 
+                           FontSize="22" 
+                           FontWeight="Light" 
+                           Foreground="#333333"
+                           Margin="0,0,0,2"/>
+                <TextBlock Text="Immich Wallpaper Slideshow" 
+                           FontSize="13" 
+                           Foreground="#888888"
+                           Margin="0,0,0,15"/>
+
+                <!-- Server Configuration -->
+                <Border Background="White" 
+                        BorderBrush="#DDDDDD" 
+                        BorderThickness="1" 
+                        CornerRadius="4"
+                        Padding="15"
+                        Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Server Configuration" Style="{StaticResource SectionHeaderStyle}"/>
+                        
+                        <TextBlock Text="Server URL" FontSize="11" Foreground="#666666" Margin="0,0,0,4"/>
+                        <TextBox x:Name="ServerUrlTextBox" 
+                                 Style="{StaticResource ModernTextBox}"
+                                 Text="https://demo.immich.app"/>
+                        
+                        <TextBlock Text="API Key" FontSize="11" Foreground="#666666" Margin="0,10,0,4"/>
+                        <PasswordBox x:Name="ApiKeyPasswordBox" 
+                                     Style="{StaticResource ModernPasswordBox}"
+                                     PasswordChar="●"/>
+                        
+                        <Button x:Name="TestConnectionButton" 
+                                Content="Test Connection" 
+                                Style="{StaticResource GrayButton}"
+                                HorizontalAlignment="Left"
+                                Margin="0,10,0,0"
+                                Click="TestConnectionButton_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Photo Source -->
+                <Border Background="White" 
+                        BorderBrush="#DDDDDD" 
+                        BorderThickness="1" 
+                        CornerRadius="4"
+                        Padding="15"
+                        Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Photo Source" Style="{StaticResource SectionHeaderStyle}"/>
+                        
+                        <CheckBox x:Name="UseAllPhotosCheckBox" 
+                                  Content="Use all photos from all albums" 
+                                  Style="{StaticResource ModernCheckBox}"
+                                  Margin="0,0,0,10"
+                                  Checked="UseAllPhotosCheckBox_CheckedChanged" 
+                                  Unchecked="UseAllPhotosCheckBox_CheckedChanged"/>
+                        
+                        <TextBlock Text="Album" FontSize="11" Foreground="#666666" Margin="0,0,0,4"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <ComboBox Grid.Column="0" 
+                                      x:Name="AlbumComboBox" 
+                                      Style="{StaticResource ModernComboBox}"
+                                      DisplayMemberPath="AlbumName" 
+                                      SelectedValuePath="Id"/>
+                        
+                            <Button Grid.Column="1" 
+                                    x:Name="RefreshAlbumsButton" 
+                                    Content="Refresh" 
+                                    Style="{StaticResource GrayButton}"
+                                    Margin="8,0,0,0"
+                                    Click="RefreshAlbumsButton_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Interval -->
+                <Border Background="White" 
+                        BorderBrush="#DDDDDD" 
+                        BorderThickness="1" 
+                        CornerRadius="4"
+                        Padding="15"
+                        Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Change Interval" Style="{StaticResource SectionHeaderStyle}"/>
+                        
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <TextBox Grid.Column="0" 
+                                     x:Name="IntervalTextBox" 
+                                     Style="{StaticResource ModernTextBox}"
+                                     Text="5"/>
+                            
+                            <ComboBox Grid.Column="1" 
+                                      x:Name="IntervalUnitComboBox" 
+                                      Style="{StaticResource ModernComboBox}"
+                                      Margin="8,0,0,0"
+                                      SelectedIndex="1">
+                                <ComboBoxItem Content="Seconds"/>
+                                <ComboBoxItem Content="Minutes"/>
+                            </ComboBox>
+                        </Grid>
+                        
+                        <TextBlock Text="30 seconds for fast, 5 minutes for standard" 
+                                   Style="{StaticResource HelpTextStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Settings -->
+                <Border Background="White" 
+                        BorderBrush="#DDDDDD" 
+                        BorderThickness="1" 
+                        CornerRadius="4"
+                        Padding="15"
+                        Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Application Settings" Style="{StaticResource SectionHeaderStyle}"/>
+                        
+                        <CheckBox x:Name="StartupCheckBox" 
+                                  Content="Launch at Windows startup" 
+                                  Style="{StaticResource ModernCheckBox}"
+                                  Checked="StartupCheckBox_Changed"
+                                  Unchecked="StartupCheckBox_Changed"/>
+                        
+                        <TextBlock Text="Auto-start when Windows starts" 
+                                   Style="{StaticResource HelpTextStyle}"
+                                   Margin="20,3,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Control Buttons -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Button Grid.Column="0" 
+                            x:Name="StartButton" 
+                            Content="Start Slideshow" 
+                            Style="{StaticResource GreenButton}"
+                            Margin="0,0,6,0"
+                            Click="StartButton_Click"/>
+                    
+                    <Button Grid.Column="1" 
+                            x:Name="StopButton" 
+                            Content="Stop Slideshow" 
+                            Style="{StaticResource GrayButton}"
+                            Margin="6,0,0,0"
+                            IsEnabled="False"
+                            Click="StopButton_Click"/>
+                </Grid>
+
+                <!-- Cache Management -->
+                <Border Background="White" 
+                        BorderBrush="#DDDDDD" 
+                        BorderThickness="1" 
+                        CornerRadius="4"
+                        Padding="15"
+                        Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Cache Management" Style="{StaticResource SectionHeaderStyle}"/>
+                        
+                        <StackPanel>
+                            <TextBlock x:Name="CacheInfoTextBlock" 
+                                       Text="Cache: 0 images, 0 MB" 
+                                       FontSize="12" 
+                                       Foreground="#666666"
+                                       Margin="0,0,0,3"/>
+                            <TextBlock x:Name="CacheProgressTextBlock"
+                                       Text=""
+                                       FontSize="11"
+                                       Foreground="#888888"
+                                       Margin="0,0,0,6"
+                                       Visibility="Collapsed"/>
+                            <TextBlock Text="Cached images load instantly" 
+                                       Style="{StaticResource HelpTextStyle}"/>
+                        </StackPanel>
+                        
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <Button Grid.Column="0" 
+                                    x:Name="PreCacheButton" 
+                                    Content="Pre-Cache All Images" 
+                                    Style="{StaticResource GreenButton}"
+                                    HorizontalAlignment="Left"
+                                    Click="PreCacheButton_Click"/>
+                            
+                            <Button Grid.Column="1" 
+                                    x:Name="ClearCacheButton" 
+                                    Content="Clear Cache" 
+                                    Style="{StaticResource GrayButton}"
+                                    Margin="8,0,0,0"
+                                    Click="ClearCacheButton_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Status -->
+                <Border Background="White" 
+                        BorderBrush="#DDDDDD" 
+                        BorderThickness="1" 
+                        CornerRadius="4"
+                        Padding="15"
+                        Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Status" Style="{StaticResource SectionHeaderStyle}"/>
+                        
+                        <Border Background="#FAFAFA" 
+                                BorderBrush="#DDDDDD" 
+                                BorderThickness="1"
+                                CornerRadius="3"
+                                Height="140">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                                          Padding="10">
+                                <TextBlock x:Name="StatusTextBlock" 
+                                           TextWrapping="Wrap"
+                                           FontFamily="Consolas"
+                                           FontSize="11"
+                                           Foreground="#333333"
+                                           LineHeight="16"
+                                           Text="Ready. Configure settings above."/>
+                            </ScrollViewer>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Footer -->
+                <TextBlock Text="Settings saved to %LOCALAPPDATA%\Melanchrome" 
+                           FontSize="10" 
+                           Foreground="#AAAAAA"
+                           TextAlignment="Center"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
